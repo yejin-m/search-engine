@@ -6,3 +6,4 @@ plotly
 openai
 requests
 beautifulsoup4
+flask
