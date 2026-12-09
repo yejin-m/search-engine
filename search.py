@@ -39,9 +39,7 @@ def search_pages(query_words):
 
 if __name__ == "__main__":
     query_words = input("Search: ").lower().split()
-
     results = search_pages(query_words)
-
     if not results:
         print("Not found")
     else:
