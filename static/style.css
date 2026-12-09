@@ -1,0 +1,144 @@
+/* general page design */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa;
+    color: #202124
+}
+
+/* Home page */
+.search-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Main title */
+h1 {
+    color:#AC0634;
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+/* Description below the title */
+.search-container p {
+    color: #666666;
+    font-size: 16px;
+    margin-bottom: 30px
+}
+
+/* Search form */
+form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 650px;
+}
+
+/* Search input */
+input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 20px;
+    border: 1px solid #cccccc;
+    border-radius: 25px;
+    background-color: white;
+    font-size: 16px;
+}
+
+/* search input focus */
+input[type="text"]:focus {
+    outline: 2px solid #AC0634;
+    outline-offset: 1px;
+}
+
+/* Search button */
+button {
+    padding:14px 35px;
+    background-color: #AC0634;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* turn darker when it hovered */
+button:hover {
+    background-color: #850529;
+}
+
+/* Results page */
+.results-container {
+    margin: 40px auto;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+/* Search from on the result page */
+.results-container form {
+    margin-bottom: 30px;
+}
+
+/* Search result count */
+.result-count {
+    color: #666666;
+    font-size: 14px;
+    margin: 25px 0 10px;
+}
+
+/* Each search result */
+.result-item {
+    padding: 20px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+/* Search result title */
+.result-item a {
+    color: #AC0634;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* underline result title when hovered */
+.result-item a:hover {
+    text-decoration: underline;
+}
+
+/* url of each search result */
+.result-url {
+    color: #666666;
+    font-size: 13px;
+    margin-top: 6px;
+    overflow-wrap: anywhere;
+}
+
+/* preview text of each search result */
+.result-snippet {
+    color: #333333;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+/* main function of css
+set page's standard background color and font
+search engine's structure, size, shape
+results' structure, style */
+
+
+
+
+

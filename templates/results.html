@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewpoint" content="width=device-width, initial-scale=1.0">
+
+    <title>Search Results - IKW Search Engine</title>
+
+    <!-- use the same css as the index page-->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <main class="results-container">
+
+        <h1>IKW Search Engine</h1>
+
+        <!-- aloow users to search agian-->
+        <form action="{{ url_for('sarch') }}" method="GET">
+
+            <input
+                type="text"
+                name="q"
+                value="{{ query }}"
+                placeholder="Search for a topic..."
+                aria-label="Search query"
+                required
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <!-- display the search query and number of matches-->
+        <p class="result-count">
+            {{ results|length }} result{% if results|length != 1 %}s{% endif %} for "{{ query }}"
+        </p>
+
+        <!-- display each search result-->
+        {% for result in results %}
+
+        <article class="result-item">
+
+            <a href="{{ result.url }}"
+                target="_blank"
+                rel="noopener noreferrer">
+                 {{ result.title }}
+            </a>
+
+            <p class="result-url">
+                {{ result.url }}
+            </p>
+
+            <p class="result-snippet">
+                {{ result.snipet }}
+            </p>
+
+        </article>
+
+        {% else %}
+
+        <!-- display a message if no results are found -->
+        <p>No mathching pages were found. Try a different search term.</p>
+
+        {% endfor %}
+
+    </main>
+</body>
+
+</html>
