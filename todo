@@ -1,6 +1,0 @@
-1. crawler(웹페이지 방문, html 분석, 링크 수집)
-2. index(웹페이지의 단어, 제목, url저장)
-3. query parser & search algorithm(사용자 검색어 분석, 관련 페이지 검색)
-4. user frontend(검색창과 결과 목록을 제공하는 flask 웹페이지)
-
-실제 구현에서는 Crawler를 별도의 프로그램으로 실행해서 Index를 준비하고, Flask가 그 Index를 이용해 검색하는 구조로 만들 거야

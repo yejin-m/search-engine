@@ -14,8 +14,9 @@ from bs4 import BeautifulSoup
 
 #configuration
 #start server and visit limit
-start_url = "http://info.cern.ch/hypertext/WWW/TheProject.html"
+start_url = "https://www.uni-osnabrueck.de/fb8/en/ikw"
 allowed_server = urlparse(start_url).netloc.lower() #keep only the server part of the url, not to crawl other servers
+allowed_path = urlparse(start_url).path.rstrip("/")
 
 #final crawling, max_pages = none
 max_pages = 20  #in test, get maximum 20 pages
@@ -29,6 +30,11 @@ def same_server(url):
      return (
           parsed.scheme in ("http", "https")  #check if the url protocol is http or https
           and parsed.netloc.lower() == allowed_server  #check if the url server is the same as the starting url server
+          and (
+              parsed.path.rstrip("/") == allowed_path
+              or parsed.path.startswith(allowed_path + "/")
+              
+          )
      )
 
 #extract words from the text

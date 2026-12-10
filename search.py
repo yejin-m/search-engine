@@ -1,48 +1,53 @@
-import json
-
-with open("pages.json", encoding="utf-8") as file:
-    pages = json.load(file)
-
-with open("index.json", encoding="utf-8") as file:
-    index = json.load(file)
-
-pages_by_url = {}
-
-for page in pages:
-    pages_by_url[page["url"]] = page
+from pathlib import Path
+from whoosh import index
+from whoosh.qparser import MultifieldParser, AndGroup
 
 
-def search_pages(query_words):
-    results = None
+BASE_DIR = Path(__file__).resolve().parent
+INDEX_DIR = BASE_DIR / "whoosh_index"
 
-    for query in query_words:
-        if query in index:
-            word_pages = set(index[query])
 
-            if results is None:
-                results = word_pages
-            else:
-                results = results.intersection(word_pages)
-        else:
-            results = set()
-            break
-
-    if not results:
+def search_pages(query):
+    if not index.exists_in(str(INDEX_DIR)):  # whether the whoosh index exists
         return []
 
-    matched_pages = []
+    ix = index.open_dir(str(INDEX_DIR))
 
-    for url in results:
-        matched_pages.append(pages_by_url[url])
+    with ix.searcher() as searcher:
+    # Search in both title and content fields
+    # Give title matches a higher relevance weight
 
-    return matched_pages
+        parser = MultifieldParser(
+            ["title", "content"],
+            schema=ix.schema,
+            fieldboosts={
+            "title": 2.0,
+            "content": 1.0
+            },
+            group=AndGroup
+        )
 
+        parsed_query = parser.parse(query)
+        results = searcher.search(parsed_query)
+        # Parse the user's query and execute the search
+
+        return [
+        {
+        "url": result["url"],
+        "title": result["title"],
+        "content": result["content"],
+        "score": result.score
+        }
+        for result in results
+]
 if __name__ == "__main__":
-    query_words = input("Search: ").lower().split()
-    results = search_pages(query_words)
+    query = input("Search: ")
+    results = search_pages(query)
+
     if not results:
         print("Not found")
     else:
         for number, page in enumerate(results, start=1):
             print(number, page["title"])
             print(page["url"])
+            print("Score:", page["score"])  

@@ -18,7 +18,7 @@
         <h1>IKW Search Engine</h1>
 
         <!-- aloow users to search agian-->
-        <form action="{{ url_for('sarch') }}" method="GET">
+        <form action="{{ url_for('search') }}" method="GET">
 
             <input
                 type="text"
@@ -54,7 +54,7 @@
             </p>
 
             <p class="result-snippet">
-                {{ result.snipet }}
+                {{ result.content[:200] }}
             </p>
 
         </article>
