@@ -70,3 +70,6 @@ http://127.0.0.1:5000
 
 Enter a search query to find relevant pages.
 
+### Note:
+- The crawler is currently limited to 20 pages (`max_pages = 20`) for testing purposes. This limit can be increased in `crawler.py` if more pages need to be crawled.
+
