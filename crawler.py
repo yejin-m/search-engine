@@ -19,7 +19,7 @@ allowed_server = urlparse(start_url).netloc.lower() #keep only the server part o
 allowed_path = urlparse(start_url).path.rstrip("/")
 
 #final crawling, max_pages = none
-max_pages = 20  #in test, get maximum 20 pages
+max_pages = 200 
 request_delay = 1.0 #seconds between page requests
 output_dir = Path(__file__).resolve().parent  #save json file in the same directory as crawler.py
 
